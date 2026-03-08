@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>King Burger</title>
+    <link rel="icon" type="image/x-icon" href="public/images/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Titan+One&family=Open+Sans:wght@400;600;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="banner">Entrega grátis em pedidos acima de R$ 50</div>
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <h1>King Burger</h1>
+            </div>
+            <button class="menu-toggle" aria-label="Toggle menu">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+            <ul class="navbar-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#app-info">App</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero-promo" id="home">
+        <div class="hero-promo-container">
+            <div class="hero-promo-content">
+                <span class="promo-badge">NOVA PROMOÇÃO</span>
+                <h1 class="promo-title">
+                    <span class="title-green">KB NINJA</span>
+                    <span class="title-white">CHEGOU!</span>
+                </h1>
+                <p class="promo-description">
+                    O hambúrguer mais épico da galáxia! Frango ninja crocante, queijo derretido e molho secreto. Uma
+                    aventura de sabor para os guerreiros!
+                </p>
+                <a href="#menu" class="btn-cta">Pedir Agora</a>
+            </div>
+            <div class="hero-promo-image">
+                <img src="public/images/hero-burguer-gif.gif" alt="KB Ninja Burger" />
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span class="material-symbols-outlined">expand_more</span>
+        </div>
+    </section>
+
+    <main>
+        <section class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Kings Bacon</h1>
+                    <p class="hero-description">
+                        O hambúrguer mais suculento com bacon crocante, queijo derretido e molho especial. Uma explosão
+                        de sabor em cada mordida!
+                    </p>
+                    <a href="#menu" class="btn-primary">Ver no Menu</a>
+                </div>
+                <div class="hero-image">
+                    <img src="public/images/the-king-bacon-hamb2.png" alt="Kings Bacon Burger" />
+                </div>
+            </div>
+        </section>
+
+        <section class="promotion">
+            <div class="promotion-container" data-animate="fade-up">
+                <div class="promotion-content">
+                    <h2 class="promotion-title" data-typewriter>King em Dobro</h2>
+                    <p class="promotion-description" data-typewriter-desc>
+                        Duas camadas de sabor irresistível! Hambúrguer duplo com queijo, bacon e molho especial.
+                        Promoção imperdível!
+                    </p>
+                    <div class="promotion-details">
+                        <span class="promotion-price" data-count="2990" aria-live="polite">R$ 29,90</span>
+                        <span class="promotion-discount" data-count="3990" aria-live="polite">Antes R$ 39,90</span>
+                    </div>
+                    <a href="#menu" class="btn-secondary" data-animate="slide-right">Pedir Agora</a>
+                </div>
+                <div class="promotion-image">
+                    <img src="public/images/king-em-dobro-3.png" alt="King em Dobro Burger" />
+                </div>
+            </div>
+        </section>
+
+        <section class="ingredients" data-animate="ingredients-reveal">
+            <div class="ingredients-container">
+                <h2 class="section-title">Ingredientes Premium</h2>
+                <p class="section-description">
+                    Usamos apenas os melhores ingredientes para criar hambúrgueres de qualidade excepcional.
+                </p>
+                <div class="ingredients-grid">
+                    <div class="ingredient-item">
+                        <img src="public/images/carne- de-angus.jpg" alt="Carne Angus" />
+                        <h3>Carne Angus</h3>
+                        <p>100% pura, suculenta e fresca</p>
+                    </div>
+                    <div class="ingredient-item">
+                        <img src="public/images/queijo.webp" alt="Queijo Cheddar" />
+                        <h3>Queijo Cheddar</h3>
+                        <p>Derretido e cremoso</p>
+                    </div>
+                    <div class="ingredient-item">
+                        <img src="public/images/ingrediente-2.png" alt="Bacon Crocante" />
+                        <h3>Bacon Crocante</h3>
+                        <p>Defumado artesanalmente</p>
+                    </div>
+                    <div class="ingredient-item">
+                        <img src="public/images/alface-fresca.webp" alt="Alface Fresca" />
+                        <h3>Alface Fresca</h3>
+                        <p>Crocante e orgânica</p>
+                    </div>
+                    <div class="ingredient-item">
+                        <img src="public/images/tomate.jpg" alt="Tomate Maduro" />
+                        <h3>Tomate Maduro</h3>
+                        <p>Suculento e natural</p>
+                    </div>
+                    <div class="ingredient-item">
+                        <img src="public/images/Pão-de-amburguer.jpg" alt="Pão Especial" />
+                        <h3>Pão Especial</h3>
+                        <p>Receita artezanal</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="hmmm">
+            <div class="hmmm-container">
+                <div class="hmmm-content">
+                    <h2 class="hmmm-title">Hmmm...</h2>
+                    <h3 class="hmmm-subtitle">Crispy Chicken</h3>
+                    <p class="hmmm-description typewriter">
+                        Frango crocante, com queijo
+                    </p>
+                    <a href="#menu" class="btn-primary">Experimentar</a>
+                </div>
+                <div class="hmmm-image">
+                    <img src="public/images/chiicken.jpg" alt="Crispy Chicken Burger" />
+                </div>
+            </div>
+        </section>
+
+        <section class="carousel">
+            <div class="carousel-container">
+                <h2 class="section-title">Carrossel Ninja</h2>
+                <p class="section-description">Menu kids com tema ninja - diversão garantida para os pequenos
+                    guerreiros!</p>
+                <div class="carousel-wrapper">
+                    <button class="carousel-btn prev" aria-label="Anterior">
+                        <span class="material-symbols-outlined">chevron_left</span>
+                    </button>
+                    <div class="carousel-track">
+                        <div class="carousel-slide active">
+                            <img src="public/images/menu-king-duplo.png" alt="Ninja Burger" />
+                            <h3>Ninja Burger</h3>
+                            <p>Hambúrguer com formato de shuriken</p>
+                            <span class="price">R$ 15,90</span>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="public/images/menu-batata-frita.png" alt="Ninja Fries" />
+                            <h3>Ninja Fries</h3>
+                            <p>Batatas crocantes com molho especial</p>
+                            <span class="price">R$ 8,90</span>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="public/images/cola-lata.webp" alt="Ninja Soda" />
+                            <h3>Ninja Soda</h3>
+                            <p>Refrigerante com gelo ninja</p>
+                            <span class="price">R$ 5,90</span>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="public/images/menu-king-chicken.png" alt="Ninja Chicken" />
+                            <h3>Ninja Chicken</h3>
+                            <p>Frango crocante, queijo, amburgue, tomate e alface</p>
+                            <span class="price">R$ 12,90</span>
+                        </div>
+                    </div>
+                    <button class="carousel-btn next" aria-label="Próximo">
+                        <span class="material-symbols-outlined">chevron_right</span>
+                    </button>
+                </div>
+                <div class="carousel-indicators">
+                    <button class="indicator active" data-slide="0"></button>
+                    <button class="indicator" data-slide="1"></button>
+                    <button class="indicator" data-slide="2"></button>
+                    <button class="indicator" data-slide="3"></button>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu" id="menu">
+            <div class="menu-container">
+                <h2 class="section-title">NOSSO MENU</h2>
+                <p class="section-description">Explore nossos deliciosos produtos</p>
+                <div class="menu-filters">
+                    <button class="filter-pill active" data-filter="todos">TODOS</button>
+                    <button class="filter-pill" data-filter="burgers">BURGERS</button>
+                    <button class="filter-pill" data-filter="bebidas">BEBIDAS</button>
+                    <button class="filter-pill" data-filter="acompanhamentos">ACOMPANHAMENTOS</button>
+                </div>
+                <div class="menu-grid">
+                    <div class="menu-card" data-category="burgers">
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <img src="public/images/chiicken.jpg" alt="Crispy Chicken" />
+                                <h3>Crispy Chicken</h3>
+                            </div>
+                            <div class="card-back">
+                                <h3>Crispy Chicken</h3>
+                                <p>Dois hambúrgueres, queijo duplo e bacon crocante</p>
+                                <span class="price">R$ 38,90</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="burgers">
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <img src="public/images/king-em-dobro-3.png" alt="King Duplo" />
+                                <h3>King Duplo</h3>
+                            </div>
+                            <div class="card-back">
+                                <h3>King Duplo</h3>
+                                <p>Dois hambúrgueres, queijo, alface, tomate e molho especial</p>
+                                <span class="price">R$ 32,90</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="bebidas">
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <img src="public/images/refrigerante.webp" alt="Refrigerante" />
+                                <h3>Refrigerante</h3>
+                            </div>
+                            <div class="card-back">
+                                <h3>Refrigerante</h3>
+                                <p>Coca-Cola, Pepsi ou Guaraná gelado</p>
+                                <span class="price">R$ 8,90</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="acompanhamentos">
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <img src="public/images/king-bacon.jpg" alt="Bacon" />
+                                <h3>King Bacon</h3>
+                            </div>
+                            <div class="card-back">
+                                <h3>King Bacon</h3>
+                                <p>Bacon crocante, queijo e amburgue</p>
+                                <span class="price">R$ 14,90</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="burgers">
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <img src="public/images/menu-king-chicken.png" alt="King Chicken" />
+                                <h3>King Chicken</h3>
+                            </div>
+                            <div class="card-back">
+                                <h3>King Chicken</h3>
+                                <p>Frango crocante com molho especial e alface</p>
+                                <span class="price">R$ 22,90</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="acompanhamentos">
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <img src="public/images/menu-batata-frita.png" alt="Batata Frita" />
+                                <h3>Batata Frita</h3>
+                            </div>
+                            <div class="card-back">
+                                <h3>Batata Frita</h3>
+                                <p>Batatas douradas e crocantes</p>
+                                <span class="price">R$ 12,90</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <section class="app-info" id="app-info">
+        <div class="app-info-container">
+            <div class="app-info-content">
+                <h2>Baixe nosso App</h2>
+                <p>Peça seus hambúrgueres favoritos diretamente do seu celular. Acesse promoções exclusivas, rastreie seu pedido e muito mais!</p>
+                <div class="app-buttons">
+                    <a href="#" class="app-btn">
+                        <img src="public/images/apple-logo-black.png.png" alt="App Store" />
+                        App Store
+                    </a>
+                    <a href="#" class="app-btn">
+                        <img src="public/images/google-play.png" alt="Google Play" />
+                        Google Play
+                    </a>
+                </div>
+            </div>
+            <div class="app-info-image">
+                <img src="public/images/app.png" alt="App Mockup" />
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <section class="footer-about" id="about">
+                <h2>Sobre Nós</h2>
+                <p>
+                    King Burger é uma lanchonete apaixonada por hambúrgueres artesanais, oferecendo ingredientes premium
+                    e sabores únicos.
+                    Desde 2020, servimos milhões de clientes com qualidade e rapidez, tornando cada refeição uma
+                    experiência memorável.
+                </p>
+                <p>
+                    Nossa missão é proporcionar alegria através de comida deliciosa, mantendo tradições familiares e
+                    inovação constante.
+                </p>
+            </section>
+            <section class="footer-contact" id="contact">
+                <h2>Contato</h2>
+                <ul class="contact-list">
+                    <li>
+                        <span class="material-symbols-outlined">phone</span>
+                        <span>(11) 9999-9999</span>
+                    </li>
+                    <li>
+                        <span class="material-symbols-outlined">email</span>
+                        <span>contato@kingburger.com.br</span>
+                    </li>
+                    <li>
+                        <span class="material-symbols-outlined">location_on</span>
+                        <span>Rua dos Hambúrgueres, 123 - São Paulo, SP</span>
+                    </li>
+                    <li>
+                        <span class="material-symbols-outlined">schedule</span>
+                        <span>Seg-Dom: 11h às 23h</span>
+                    </li>
+                </ul>
+            </section>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 King Burger. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/animação.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/hero.js"></script>
+</body>
+
+</html>

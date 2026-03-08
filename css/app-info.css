@@ -1,0 +1,238 @@
+/* App Info Section */
+.app-info {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--color-bg-surface) 0%, var(--color-bg) 100%);
+  padding: var(--space-12) var(--container-padding);
+}
+
+.app-info::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 20%, rgba(255, 193, 7, 0.16) 0%, transparent 48%);
+  pointer-events: none;
+}
+
+.app-info-container {
+  position: relative;
+  z-index: var(--z-base);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.app-info-content {
+  position: relative;
+  z-index: var(--z-raised);
+  text-align: center;
+}
+
+.app-info-content h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: var(--font-black);
+  color: var(--color-primary);
+  margin-bottom: var(--space-4);
+}
+
+.app-info-content p {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-6);
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.app-buttons {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.app-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.app-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.app-btn img {
+  width: 24px;
+  height: 24px;
+}
+
+.app-info-image img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.app-info-content [data-app-type] {
+  position: relative;
+}
+
+.app-info-content [data-app-type].is-typing::after {
+  content: '|';
+  margin-left: 0.1em;
+  color: var(--color-primary);
+  animation: app-caret-blink 0.75s steps(1) infinite;
+}
+
+.app-info.app-info-prep .app-info-content h2,
+.app-info.app-info-prep .app-info-content p,
+.app-info.app-info-prep .app-buttons,
+.app-info.app-info-prep .app-info-image {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.app-info.is-visible .app-info-content h2,
+.app-info.is-visible .app-info-content p,
+.app-info.is-visible .app-buttons,
+.app-info.is-visible .app-info-image {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.app-info .app-info-content h2,
+.app-info .app-info-content p,
+.app-info .app-buttons,
+.app-info .app-info-image {
+  transition: opacity var(--transition-base), transform var(--transition-slow);
+}
+
+.app-info.is-visible .app-info-content h2 {
+  transition-delay: 60ms;
+}
+
+.app-info.is-visible .app-info-content p {
+  transition-delay: 140ms;
+}
+
+.app-info.is-visible .app-buttons {
+  transition-delay: 220ms;
+}
+
+.app-info.is-visible .app-info-image {
+  transition-delay: 260ms;
+}
+
+.app-info.is-visible .app-info-image img {
+  animation: app-float 3.8s ease-in-out infinite;
+}
+
+.app-info.is-visible .app-btn:nth-child(1) img {
+  animation: app-float-icon 2.9s ease-in-out infinite;
+}
+
+.app-info.is-visible .app-btn:nth-child(2) img {
+  animation: app-float-icon 3.2s ease-in-out infinite 180ms;
+}
+
+@keyframes app-float {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(-1.2deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes app-float-icon {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes app-caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-info .app-info-content h2,
+  .app-info .app-info-content p,
+  .app-info .app-buttons,
+  .app-info .app-info-image {
+    transition: none !important;
+  }
+
+  .app-info.is-visible .app-info-image img,
+  .app-info.is-visible .app-btn img,
+  .app-info-content [data-app-type].is-typing::after {
+    animation: none !important;
+  }
+}
+
+/* Tablet */
+@media (min-width: 640px) {
+  .app-info-container {
+    grid-template-columns: 1fr 1fr;
+    text-align: left;
+  }
+
+  .app-info-content {
+    text-align: left;
+  }
+
+  .app-info-content p {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .app-buttons {
+    justify-content: flex-start;
+  }
+
+  .app-info-image img {
+    margin: 0;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .app-info {
+    padding: var(--space-16) var(--container-padding);
+  }
+
+  .app-info-content h2 {
+    font-size: var(--text-5xl);
+  }
+
+  .app-info-content p {
+    font-size: var(--text-xl);
+  }
+}

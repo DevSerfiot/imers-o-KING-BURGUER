@@ -1,0 +1,155 @@
+/* Footer */
+.footer {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-light);
+  padding: var(--space-12) var(--container-padding);
+}
+
+.footer-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+
+.footer-about h2,
+.footer-contact h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  color: var(--color-primary-light);
+  margin-bottom: var(--space-4);
+}
+
+.footer-about p {
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  margin-bottom: var(--space-4);
+}
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  font-size: var(--text-base);
+}
+
+.contact-list .material-symbols-outlined {
+  color: var(--color-primary-light);
+  font-size: var(--text-lg);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-border);
+  margin-top: var(--space-8);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* Footer Scroll Reveal Animation */
+.footer.is-prep .footer-about,
+.footer.is-prep .footer-contact,
+.footer.is-prep .footer-bottom {
+  opacity: 0;
+  filter: blur(8px);
+}
+
+.footer.is-prep .footer-about {
+  transform: translateX(-36px) scale(0.96);
+}
+
+.footer.is-prep .footer-contact {
+  transform: translateX(36px) scale(0.96);
+}
+
+.footer.is-prep .footer-bottom {
+  transform: translateY(28px) scale(0.98);
+}
+
+.footer.is-visible .footer-about,
+.footer.is-visible .footer-contact,
+.footer.is-visible .footer-bottom {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform var(--transition-slow),
+    opacity var(--transition-slow),
+    filter var(--transition-slow);
+  will-change: transform, opacity, filter;
+}
+
+.footer.is-visible .footer-about {
+  transition-delay: 80ms;
+}
+
+.footer.is-visible .footer-contact {
+  transition-delay: 200ms;
+}
+
+.footer.is-visible .footer-bottom {
+  transition-delay: 340ms;
+}
+
+.footer .contact-list li {
+  transition: transform var(--transition-base), opacity var(--transition-base);
+}
+
+.footer.is-prep .contact-list li {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.footer.is-visible .contact-list li {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.footer.is-visible .contact-list li:nth-child(1) {
+  transition-delay: 260ms;
+}
+
+.footer.is-visible .contact-list li:nth-child(2) {
+  transition-delay: 330ms;
+}
+
+.footer.is-visible .contact-list li:nth-child(3) {
+  transition-delay: 400ms;
+}
+
+.footer.is-visible .contact-list li:nth-child(4) {
+  transition-delay: 470ms;
+}
+
+/* Responsive Footer */
+@media (min-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer.is-prep .footer-about,
+  .footer.is-prep .footer-contact,
+  .footer.is-prep .footer-bottom,
+  .footer.is-prep .contact-list li,
+  .footer.is-visible .footer-about,
+  .footer.is-visible .footer-contact,
+  .footer.is-visible .footer-bottom,
+  .footer.is-visible .contact-list li {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+}

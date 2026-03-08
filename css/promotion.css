@@ -1,0 +1,273 @@
+/* Promotion Section */
+.promotion {
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-bg-dark) 100%);
+  color: var(--color-text-light);
+  padding: var(--space-12) var(--container-padding);
+  position: relative;
+  overflow: hidden;
+}
+
+.promotion::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('public/imagens/king-em-dobro-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.1;
+  z-index: 1;
+}
+
+.promotion-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* Estado inicial aplicado via JS para animar apenas ao entrar na viewport */
+.promotion-container.promotion-prep {
+  opacity: 0;
+  transform: scale(0.95) translateY(32px);
+  will-change: transform, opacity;
+}
+
+.promotion-content.promotion-content-prep {
+  opacity: 0;
+  transform: translateX(-60px);
+  will-change: transform, opacity;
+}
+
+.promotion-image.promotion-image-prep {
+  opacity: 0;
+  transform: translateX(60px);
+  will-change: transform, opacity;
+}
+
+.promotion-image.promotion-image-prep img {
+  opacity: 0;
+  transform: translateX(40px) scale(0.9);
+  will-change: transform, opacity;
+}
+
+.btn-secondary.promotion-btn-prep {
+  opacity: 0;
+  transform: scale(0.8);
+  will-change: transform, opacity;
+}
+
+/* Animações promotion */
+/* ===== Novas animações ===== */
+.promotion-container.is-visible {
+  animation: promotion-fade-scale var(--transition-slow) cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes promotion-fade-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.promotion-content.slide-in {
+  animation: promotion-slide-left var(--transition-base) 0.15s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.promotion-image.slide-in {
+  animation: promotion-slide-right var(--transition-base) 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.promotion-image img.image-pop-in {
+  animation: promotion-image-pop 650ms 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.btn-secondary.bounce-in {
+  animation: promotion-bounce-in 700ms 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes promotion-slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes promotion-slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes promotion-bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  80% {
+    transform: scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.promotion-content {
+  text-align: center;
+  opacity: 1;
+}
+
+.promotion-title {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: var(--font-black);
+  color: var(--color-text-light);
+  margin-bottom: var(--space-4);
+  line-height: var(--leading-tight);
+}
+
+.promotion-description {
+  font-size: var(--text-lg);
+  color: var(--color-text-light);
+  margin-bottom: var(--space-6);
+  line-height: var(--leading-relaxed);
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.promotion-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+  align-items: center;
+}
+
+.promotion-price {
+  font-size: var(--text-3xl);
+  font-weight: var(--font-bold);
+  color: var(--color-secondary);
+}
+
+.promotion-discount {
+  font-size: var(--text-base);
+  color: var(--color-text-light);
+  text-decoration: line-through;
+  opacity: 0.8;
+}
+
+.btn-secondary {
+  display: inline-block;
+  background-color: var(--color-secondary);
+  color: var(--color-text);
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  font-weight: var(--font-semibold);
+  font-size: var(--text-base);
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary:hover {
+  background-color: #FFC107;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.promotion-image img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  margin: 0 auto;
+  opacity: 1;
+}
+
+/* Tablet */
+@media (min-width: 640px) {
+  .promotion-container {
+    grid-template-columns: 1fr 1fr;
+    text-align: left;
+  }
+
+  .promotion-content {
+    text-align: left;
+  }
+
+  .promotion-description {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .promotion-details {
+    align-items: flex-start;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .promotion {
+    padding: var(--space-16) var(--container-padding);
+  }
+
+  .promotion-title {
+    font-size: var(--text-5xl);
+  }
+
+  .promotion-description {
+    font-size: var(--text-xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promotion-container.promotion-prep,
+  .promotion-content.promotion-content-prep,
+  .promotion-image.promotion-image-prep,
+  .btn-secondary.promotion-btn-prep {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+
+  .promotion-container.is-visible,
+  .promotion-content.slide-in,
+  .promotion-image.slide-in,
+  .btn-secondary.bounce-in {
+    animation: none;
+  }
+}
+
+@keyframes promotion-image-pop {
+  from {
+    opacity: 0;
+    transform: translateX(40px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}

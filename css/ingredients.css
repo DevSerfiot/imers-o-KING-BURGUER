@@ -1,0 +1,183 @@
+/* Ingredients Section */
+.ingredients {
+  background-color: var(--color-bg);
+  padding: var(--space-12) var(--container-padding);
+}
+
+.ingredients .section-title,
+.ingredients .section-description {
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.ingredients .ingredient-item {
+  opacity: 0;
+  transform: translateY(24px) rotate(var(--tilt-start, 0deg)) scale(0.98);
+  transition: opacity var(--transition-slow), transform var(--transition-slow), box-shadow var(--transition-base);
+}
+
+.ingredients.is-visible .section-title,
+.ingredients.is-visible .section-description,
+.ingredients.is-visible .ingredient-item {
+  opacity: 1;
+  transform: translateY(0) rotate(0deg) scale(1);
+}
+
+.ingredients .ingredient-item:nth-child(odd) {
+  --tilt-start: -2.8deg;
+}
+
+.ingredients .ingredient-item:nth-child(even) {
+  --tilt-start: 2.8deg;
+}
+
+.ingredients .section-description {
+  transition-delay: 120ms;
+}
+
+.ingredients .ingredient-item {
+  transition-delay: calc(180ms + (var(--stagger-index, 0) * 90ms));
+}
+
+.ingredients-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: var(--font-black);
+  color: var(--color-primary);
+  margin-bottom: var(--space-4);
+  line-height: var(--leading-tight);
+}
+
+.section-description {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-10);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ingredients-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-8);
+}
+
+.ingredient-item {
+  position: relative;
+  background-color: var(--color-bg-surface);
+  padding: var(--space-6);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: opacity var(--transition-slow), transform var(--transition-slow), box-shadow var(--transition-base);
+}
+
+.ingredient-item::before {
+  position: absolute;
+  top: -120%;
+  left: -40%;
+  width: 55%;
+  height: 260%;
+  content: '';
+  opacity: 0;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.42) 45%, transparent 100%);
+  transform: rotate(15deg) translateX(-160%);
+  pointer-events: none;
+}
+
+.ingredients.is-visible .ingredient-item::before {
+  animation: ingredient-shine 820ms ease-out both;
+  animation-delay: calc(280ms + (var(--stagger-index, 0) * 90ms));
+}
+
+.ingredient-item:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: var(--shadow-md);
+}
+
+@keyframes ingredient-shine {
+  0% {
+    opacity: 0;
+    transform: rotate(15deg) translateX(-160%);
+  }
+
+  20% {
+    opacity: 0.75;
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(15deg) translateX(220%);
+  }
+}
+
+.ingredient-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-4);
+}
+
+.ingredient-item h3 {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+
+.ingredient-item p {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* Tablet */
+@media (min-width: 640px) {
+  .ingredients-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .ingredients {
+    padding: var(--space-16) var(--container-padding);
+  }
+
+  .section-title {
+    font-size: var(--text-5xl);
+  }
+
+  .section-description {
+    font-size: var(--text-xl);
+  }
+
+  .ingredients-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ingredients .section-title,
+  .ingredients .section-description,
+  .ingredients .ingredient-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .ingredient-item::before {
+    animation: none;
+    opacity: 0;
+  }
+}
